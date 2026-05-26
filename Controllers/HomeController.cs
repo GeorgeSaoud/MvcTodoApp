@@ -59,9 +59,15 @@ namespace MvcTodoApp.Controllers
         [HttpPost] 
         public IActionResult EditTask(int id, string newTitle) 
         { 
-            // TODO: ابحث عن المهمة باستخدام id 
+            // TODO: ابحث عن المهمة باستخدام id
+            var task = tasks.FirstOrDefault(t => t.Id == id); 
+
             // TODO: تأكد من أن المهمة موجودة وأن newTitle  غير فارغ 
+            if (task != null && !string.IsNullOrEmpty(newTitle)) 
+            {
             // TODO:  عدّل عنوان المهمة 
+            task.Title = newTitle.Trim(); // استخدام Trim لإزالة الفراغات الزائدة من البداية والنهاية
+            }
     
          
  

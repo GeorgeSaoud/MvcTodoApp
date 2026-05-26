@@ -1,7 +1,7 @@
 ﻿@model List<MvcTodoApp.Models.TaskItem> 
- 
+
 <!DOCTYPE html> 
-<html> 
+<html lang="ar" dir="rtl"> 
  <head> 
     <meta charset="utf-8" /> 
     <title>تطبيق المهام اليومية - MVC</title> 
@@ -18,20 +18,28 @@
                 } 
                 else 
                 { 
-                    @task.Title 
+                    <strong>@task.Title</strong> 
+                    
                     <form method="post" asp-action="CompleteTask" style="display:inline;"> 
                         <input type="hidden" name="id" value="@task.Id" /> 
-                        <button type="submit">اكتملت</button> 
+                        <button type="submit" style="background-color: #4CAF50; color: white;">اكتملت</button> 
                     </form> 
- 
-                    <!-- TODO:  إضافة زر تعديل المهمة--> 
+
+                    <form method="post" asp-action="EditTask" style="display:inline; margin-right: 10px;">
+                        <input type="hidden" name="id" value="@task.Id" />
+                        <input type="text" name="newTitle" placeholder="العنوان الجديد" required style="width: 120px;" />
+                        <button type="submit" style="background-color: #2196F3; color: white;">تعديل</button>
+                    </form> 
                 } 
             </li> 
         } 
     </ul> 
- 
+
+    <hr />
+
+    <h3>إضافة مهمة جديدة:</h3>
     <form method="post" asp-action="AddTask"> 
-        <input type="text" name="title" placeholder="أضف مهمة جديدة" /> 
+        <input type="text" name="title" placeholder="أضف مهمة جديدة" required /> 
         <button type="submit">إضافة</button> 
     </form> 
  </body> 
